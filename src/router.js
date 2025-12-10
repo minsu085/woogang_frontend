@@ -7,7 +7,8 @@ const routes = [
         name: 'layout',
         component: () => import('@/layout/layout.vue'),
         children: [      
-            {path: "/", redirect: ""},
+            // 메인 페이지
+            {path: "", name: "dashboard", component: () => import("@/views/Dashboard.vue"), meta: { title: '우강면 아카이빙 메인' }},
             
             // 아카이빙 소개
             {path: "vision", name: "vision", component: () => import("@/views/about/Vision.vue"), meta: { title: '비전 및 목표' }}, 

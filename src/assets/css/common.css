@@ -6,13 +6,39 @@
 #header .pcHeader .logo a {}
 #header .pcHeader .gnb {gap: 1.4rem;}
 #header .pcHeader .gnb .lst {}
-#header .pcHeader .gnb .lst.on {font-weight: bold;}
 #header .pcHeader .gnb .lst + .lst::before {content: ''; display: block; position: absolute; width: 0.6rem; height: 0.6rem; background: #f5f5f5; top: 50%; transform: translateY(-50%); right: calc(100% + 0.4rem); border-radius: 50%;}
-#header .pcHeader .gnb .lst a {line-height: 1.5; padding: 2.1rem 0; width: 18rem; display: block; text-align: center; transition: 0.2s; border-radius: 0 0 1.2rem 1.2rem;}
-#header .pcHeader .gnb .lst:hover a {background: var(--fcb);}
+#header .pcHeader .gnb .lst > a {line-height: 1.5; padding: 2.1rem 0; width: 18rem; display: block; text-align: center; transition: 0.2s; border-radius: 0 0 1.2rem 1.2rem;}
+#header .pcHeader .gnb .lst.on > a {font-weight: bold}
+#header .pcHeader .gnb .lst:hover > a {background: var(--fcb);}
+#header .pcHeader .lnb {background: #fff; border-radius: 1.2rem; padding: 2.4rem 0; width: 100%; margin-top: 0.2rem; overflow: hidden;}
+#header .pcHeader .lnb .lnbLst {text-align: center;}
+#header .pcHeader .lnb .lnbLst + .lnbLst {margin-top: 2rem;}
+#header .pcHeader .lnb .lnbLst a {display: inline-block;; text-align: center; transition: 0.4s;}
+#header .pcHeader .lnb .lnbLst a:hover {color: var(--fcb); font-weight: 600; text-decoration: underline; text-underline-offset: 4px;}
 
 @media all and (max-width: 880px){
-    #header {}
+    #header {position: fixed; width: 100%; top: 0;}
+    #header .moHeader {}
+    #header .moHead {padding: 1rem 1.6rem; z-index: 1;}
+    #header .moHead .logo {width: 18rem;}
+    #header .moHead .menuBtn {}
+    #header .menuArea {position: fixed; width: 100%; background: #fff; height: 100%; padding-top: 5.08rem; top: -100%; transition: 0.4s;}
+    #header .menuArea .moGnb {}
+    #header .menuArea .moGnb .gnbLst {}
+    #header .menuArea .moGnb .gnbLst + .gnbLst {border-top: 1px solid #E7E7E7;}
+    #header .menuArea .moGnb .gnbLst .tit {padding: 1.6rem 2rem; background: #F5F5F5;}
+    #header .menuArea .moGnb .gnbLst .tit .txt {}
+    #header .menuArea .moGnb .gnbLst .tit .arr {display: inline-block; width: 1.8rem; height: 1.8rem; background: url('@/assets/img/menu_arr.svg') center/contain; transition: 0.1s;}
+    #header .menuArea .moGnb .gnbLst .lnb {overflow: hidden;}
+    #header .menuArea .moGnb .gnbLst .lnb li {}
+    #header .menuArea .moGnb .gnbLst .lnb li a {display: block; padding: 1.2rem 2rem;}
+
+    #header .moHead.act {background: var(--fcdb);}
+    #header .moHead.on {background: var(--fcdb);}
+    #header .menuArea.on {top: 0}
+    #header .menuArea .moGnb .gnbLst.on .tit {background: var(--fco)}
+    #header .menuArea .moGnb .gnbLst.on .tit .txt {color: #fff; font-weight: bold;}
+    #header .menuArea .moGnb .gnbLst.on .tit .arr {transform: scaleY(-1); background: url('@/assets/img/menu_arr_w.svg') center / contain;}
 }
 
 #footer {background: #212121;}

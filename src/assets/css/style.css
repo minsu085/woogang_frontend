@@ -1,3 +1,341 @@
+/** 메인 **/
+#main {}
+
+#main .s1 {}
+#main .s1 .bannerSwiper {overflow: hidden;}
+#main .s1 .bannerSwiper .banPg {position: absolute; width: auto; left: 50%; transform: translateX(-50%); padding: 1.2rem 2rem; border-radius: 8rem; background: rgba(0, 0, 0, 0.4); bottom: 34%; display: flex; justify-content: center; gap: 1.6rem;}
+#main .s1 .bannerSwiper .banPg .swiper-pagination-bullet {margin: 0; width: 1.2rem; height: 1.2rem; background: #fff; opacity: 0.3}
+#main .s1 .bannerSwiper .banPg .swiper-pagination-bullet-active {opacity: 1;}
+#main .s1 .txtArea {z-index: 1}
+#main .s1 .txtArea .subt {text-transform: uppercase; letter-spacing: 0.3rem;}
+#main .s1 .txtArea .tit {padding-bottom: 1.6rem;}
+#main .s1 .txtArea .prg {}
+#main .s1 .botArea {z-index: 1}
+
+@media all and (max-width: 880px){
+    #main {overflow: hidden;}
+
+    #main .s1 {}
+    #main .s1 .bannerSwiper {}
+    #main .s1 .bannerSwiper .banPg {bottom: 12rem; padding: 0.9rem 1.6rem;}
+    #main .s1 .bannerSwiper .banPg .swiper-pagination-bullet {width: 6px; height: 6px;}
+    #main .s1 .txtArea {}
+    #main .s1 .txtArea .subt {font-size: 1.3rem;}
+    #main .s1 .txtArea .tit {font-size: 3.6rem; padding-top: 0.3rem;}
+    #main .s1 .txtArea .prg {font-size: 1.6rem;}
+    #main .s1 .botArea {}
+
+}
+
+#main .s2 {margin-top: -4rem; z-index: 1;}
+#main .s2 .inner {padding: 0 13rem 0 16rem;}
+#main .s2 .infoPanel {width: 54rem; flex-shrink: 0}
+#main .s2 .infoPanel .titArea {margin-bottom: 3.2rem;}
+#main .s2 .infoPanel .titArea .tit {padding-bottom: 0.8rem;}
+#main .s2 .infoPanel .titArea .wrt {}
+#main .s2 .infoPanel .infoArea {}
+#main .s2 .infoPanel .infoBox {padding: 2.4rem 2.4rem 4rem; border: 1px solid var(--fco); border-radius: 0.8rem; box-shadow: 0 1.2rem 2rem rgba(0,0,0,0.12); display: none;}
+#main .s2 .infoPanel .infoBox.act {display: block;}
+#main .s2 .infoPanel .infoBox .vlgSwiper {overflow: hidden;}
+#main .s2 .infoPanel .infoBox .vlgSwiper .slide {background: #fff}
+#main .s2 .infoPanel .infoBox .vlgSwiper .vlgImg {border-radius: 0.4rem; overflow: hidden;}
+#main .s2 .infoPanel .infoBox .vlgSwiper .vlgTit {padding: 2.4rem 0 0.8rem;}
+#main .s2 .infoPanel .infoBox .vlgSwiper .vlgWrt {}
+#main .s2 .infoPanel .infoBox .vlgPrev,
+#main .s2 .infoPanel .infoBox .vlgNext {width: 6rem; height: 6rem; right: auto; left: auto; top: auto; bottom: auto; margin: 0;}
+#main .s2 .infoPanel .infoBox .vlgPrev::after,
+#main .s2 .infoPanel .infoBox .vlgNext::after {display: none;}
+#main .s2 .infoPanel .infoBox .vlgPrev svg,
+#main .s2 .infoPanel .infoBox .vlgNext svg {display: none;}
+#main .s2 .infoPanel .infoBox .vlgPrev {background: url('@/assets/img/main/s2_prev_d.png') center/contain; left: calc(100% + 1px); bottom: 10%;}
+#main .s2 .infoPanel .infoBox .vlgNext {background: url('@/assets/img/main/s2_next_d.png') center/contain; left: calc(100% + 1px); bottom: 24%;}
+#main .s2 .infoPanel .infoBox .vlgPrev:hover {background: url('@/assets/img/main/s2_prev_h.png') center/contain;}
+#main .s2 .infoPanel .infoBox .vlgNext:hover {background: url('@/assets/img/main/s2_next_h.png') center/contain;}
+#main .s2 .infoPanel .tabArea {margin-top: 2rem; gap: 0.8rem;}
+#main .s2 .infoPanel .tabArea .tab {width: calc((100% - 1.6rem) / 3); padding: 1.6rem; background: #F5F5F5; border: 1px solid #E7E7E7; border-radius: 0.8rem; cursor: pointer;}
+#main .s2 .infoPanel .tabArea .tab .tit {margin-bottom: 1.2rem;}
+#main .s2 .infoPanel .tabArea .tab .subt {}
+#main .s2 .infoPanel .tabArea .tab.on {}
+#main .s2 .infoPanel .tabArea .tab.on .tit {color: #fff;}
+#main .s2 .infoPanel .tabArea .tab.on .subt {color: #fff;}
+#main .s2 .infoPanel .tabArea .tab01.on {background: #85674C; border: 1px solid #85674C;}
+#main .s2 .infoPanel .tabArea .tab02.on {background: #3EBA58; border: 1px solid #3EBA58;}
+#main .s2 .infoPanel .tabArea .tab03.on {background: #3A98D9; border: 1px solid #3A98D9;}
+
+#main .s2 .mapPanel {width: 100%;}
+#main .s2 .mapPanel .mapArea {display: none;}
+#main .s2 .mapPanel .mapArea.act {display: block;}
+#main .s2 .mapPanel .mapArea .map {display: none}
+#main .s2 .mapPanel .mapArea .map.on {display: block;}
+#main .s2 .mapPanel .mapArea .map .pc {display: block;}
+#main .s2 .mapPanel .mapArea .map .mo {display: none;}
+
+@media all and (max-width: 880px){
+    #main .s2 {overflow: hidden; margin: 0;}
+    #main .s2 .inner {flex-direction: column-reverse; max-width: var(--innerMo); margin: 0 auto; padding: 8rem 0 10rem; gap: 4rem;}
+    #main .s2 .infoPanel {width: 100%;}
+    #main .s2 .infoPanel .titArea {}
+    #main .s2 .infoPanel .titArea .tit {}
+    #main .s2 .infoPanel .titArea .wrt {}
+    #main .s2 .infoPanel .infoArea {width: 30.7rem;}
+    #main .s2 .infoPanel .infoBox {padding: 2.4rem 2.4rem 3.6rem;}
+    #main .s2 .infoPanel .infoBox .vlgSwiper {}
+    #main .s2 .infoPanel .infoBox .vlgSwiper .slide {}
+    #main .s2 .infoPanel .infoBox .vlgSwiper .vlgImg {}
+    #main .s2 .infoPanel .infoBox .vlgSwiper .vlgTit {padding: 2.4rem 0 0.4rem 0;}
+    #main .s2 .infoPanel .infoBox .vlgSwiper .vlgWrt {font-size: 1.6rem;}
+    #main .s2 .infoPanel .infoBox .vlgPrev,
+    #main .s2 .infoPanel .infoBox .vlgNext {width: 3.6rem; height: 3.6rem;}
+    #main .s2 .infoPanel .infoBox .vlgPrev {bottom: 1.6rem;}
+    #main .s2 .infoPanel .infoBox .vlgNext {bottom: 5.2rem;}
+    #main .s2 .infoPanel .tabArea {gap: 0.7rem; margin-top: 2.4rem;}
+    #main .s2 .infoPanel .tabArea .tab {padding: 1.3rem 0.8rem; width: calc((100% - 1.4rem) / 3);}
+    #main .s2 .infoPanel .tabArea .tab .tit {font-size: 1.6rem; margin-bottom: 0.8rem;}
+    #main .s2 .infoPanel .tabArea .tab .subt {font-size: 1.4rem;}
+    #main .s2 .infoPanel .tabArea .tab.on {}
+    #main .s2 .infoPanel .tabArea .tab.on .tit {}
+    #main .s2 .infoPanel .tabArea .tab.on .subt {}
+    #main .s2 .mapPanel {}
+    #main .s2 .mapPanel .moTitArea {padding-bottom: 4rem;}
+    #main .s2 .mapPanel .moTitArea .tit {padding-bottom: 0.4rem;}
+    #main .s2 .mapPanel .mapArea {width: 100%}
+    #main .s2 .mapPanel .mapArea .map {width: 100%}
+    #main .s2 .mapPanel .mapArea .map .pc {display: none;}
+    #main .s2 .mapPanel .mapArea .map .mo {display: block;}
+}
+
+#main .s3 {height: 155vh;}
+#main .s3 .bgArea {position: sticky; top: 0;}
+#main .s3 .bgArea .bg {}
+#main .s3 .bgArea .ill {animation: walkFloat 6s ease-in-out infinite; transform-origin: 50% 90%;}
+#main .s3 .bgArea .ill01 {width: 8.3rem; top: 28%; left: 36%; animation-delay: 0s;}
+#main .s3 .bgArea .ill02 {width: 10.3rem; top: 54%; left: 28%; animation-delay: 1s;}
+#main .s3 .content {top: 12rem;}
+#main .s3 .titArea {margin-top: 8.3rem;}
+#main .s3 .titArea .tit {padding-bottom: 0.8rem;}
+#main .s3 .titArea .wrt {}
+#main .s3 .lstBox {width: 81.5rem; gap: 2.8rem;}
+#main .s3 .lstArea {gap: 2.8rem; width: calc((100% - 2.8rem) / 2);}
+#main .s3 .lstArea:last-child {bottom: -19.5rem;}
+#main .s3 .lstArea .lst { border-radius: 0.8rem; overflow: hidden;}
+#main .s3 .lstArea .lst::before {content: ''; display: block; position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.24); z-index: 1; transition: 0.3s;}
+#main .s3 .lstArea .lst::after {content: ''; display: block; position: absolute; width: 100%; height: 100%; background: #000000; background: linear-gradient(180deg,rgba(0, 0, 0, 0) 51%, rgba(0, 0, 0, 1) 100%); top: 0;}
+#main .s3 .lstArea .lst .img {transition: 0.3s; height: 39.3rem;}
+#main .s3 .lstArea .lst .img img {height: 100%; object-fit: cover;}
+#main .s3 .lstArea .lst .txt {top: 32rem; padding: 0 2.4rem; z-index: 2}
+#main .s3 .lstArea .lst .txt .tit {}
+#main .s3 .lstArea .lst .txt .wrt {}
+#main .s3 .lstArea .lst .txt .more {padding-top: 2rem; opacity: 0; transition: opacity 0.25s ease; pointer-events: none;}
+#main .s3 .lstArea .lst .txt .more.on {opacity: 1; pointer-events: auto;}
+#main .s3 .lstArea .lst .txt .more .moreIn {padding: 0.95rem 1.6rem; color: #fff; font-size: 1.4rem; border: 1px solid rgba(255, 255, 255, 0.8); display: inline-flex; border-radius: 8rem; background: rgba(255, 255, 255, 0.1); gap: 0.4rem; transition: 0.1s;}
+#main .s3 .lstArea .lst .tag {top: 3.2rem; padding: 0 2.4rem; text-align: right; z-index: 2;}
+
+#main .s3 .lstArea .lst:hover .img {height: 46rem;}
+#main .s3 .lstArea .lst:hover::before {background: rgba(0,0,0,0.08);}
+/* #main .s3 .lstArea .lst:hover .tag {text-transform: uppercase;} */
+
+#main .s3 .lstArea .lst .txt .more .moreIn:hover {background: #3B5F8F; border: 1px solid #3B5F8F;}
+
+@keyframes walkFloat {
+  0% {transform: translateY(0) translateX(0) rotate(0deg);}
+  15% {transform: translateY(-14px) translateX(14px) rotate(4deg);}
+  30% {transform: translateY(0px) translateX(20px) rotate(0deg);}
+  50% {transform: translateY(-12px) translateX(10px) rotate(-6deg);}
+  70% {transform: translateY(0px) translateX(0px) rotate(0deg);}
+  85% {transform: translateY(-10px) translateX(-8px) rotate(3deg);}
+  100% {transform: translateY(0) translateX(0) rotate(0deg);}
+}
+
+@media all and (max-width: 880px){
+    #main .s3 {height: auto;}
+    #main .s3 .bgArea {position: absolute; top: 7%;}
+    #main .s3 .bgArea .bg {}
+    #main .s3 .bgArea .ill01 {width: 6.3rem; top: auto; left: auto; right: 1.6rem; bottom: 0;}
+    #main .s3 .bgArea .ill02 {width: 6.9rem; top: auto; bottom: 0; left: 1.6rem;}
+    #main .s3 .content {top: auto; position: relative; flex-direction: column; gap: 4rem; max-width: var(--innerMo);}
+    #main .s3 .titArea {top: auto; position: relative; margin: 0; height: auto; text-align: center;}
+    #main .s3 .titArea .tit {font-size: 3.2rem;}
+    #main .s3 .titArea .wrt {font-size: 1.6rem;}
+    #main .s3 .lstBox {width: 100%; gap: 1rem;}
+    #main .s3 .lstArea {width: calc((100% - 1rem) / 2); gap: 1rem;}
+    #main .s3 .lstArea:last-child {bottom: 0;}
+    #main .s3 .lstArea .lst {}
+    #main .s3 .lstArea .lst:nth-child(2n) {}
+    #main .s3 .lstArea .lst .img {height: auto;}
+    #main .s3 .lstArea .lst .txt {top: auto; padding: 0.8rem; bottom: 0;}
+    #main .s3 .lstArea .lst .txt .tit {font-size: 2rem;}
+    #main .s3 .lstArea .lst .txt .wrt {font-size: 1.4rem;}
+    #main .s3 .lstArea .lst .txt .more {display: none !important;}
+    #main .s3 .lstArea .lst .txt .more .moreIn {}
+    #main .s3 .lstArea .lst .tag {font-size: 1.3rem; padding: 0.8rem; top: 0}
+
+    #main .s3 .lstArea .lst:hover .img {height: auto;}
+    #main .s3 .lstArea .lst:hover::before {background: rgba(0,0,0,0.08);}
+    #main .s3 .lstArea .lst:hover .tag {text-transform: uppercase;}
+
+}
+
+#main .s4 {}
+#main .s4 .inner {padding: 16rem 0 18rem}
+#main .s4 .titArea {margin-bottom: 3.2rem;}
+#main .s4 .titArea .tit {padding-bottom: 0.8rem;}
+#main .s4 .titArea .wrt {}
+#main .s4 .lstArea {gap: 2.7rem;}
+#main .s4 .lstArea .lst {overflow: hidden; border-radius: 2rem; box-shadow: 0 0.7rem 0 rgba(0,0,0,0.07); transition: 0.4s;}
+#main .s4 .lstArea .lst .bgImg {position: absolute;width: 100%; top: 0; transition: 0.8s; margin-top: 0}
+#main .s4 .lstArea .lst .cover {}
+#main .s4 .lstArea .lst .cover .cvd {}
+#main .s4 .lstArea .lst .cover .cvh {bottom: 0; position: absolute; opacity: 0; transition: 0.8s;}
+#main .s4 .lstArea .lst .cont {position: absolute; bottom: 3.6rem; width: 100%}
+#main .s4 .lstArea .lst .cont .ill {}
+#main .s4 .lstArea .lst .cont .tit {padding: 2rem 0 0.4rem;}
+#main .s4 .lstArea .lst .cont .wrt {}
+
+/* #main .s4 .lstArea .lst:hover {box-shadow: none}
+#main .s4 .lstArea .lst:hover .bgImg {transform: scale(1.1); margin-top: 0.8rem;}
+#main .s4 .lstArea .lst:hover .cover .cvh {opacity: 1;}
+
+#main .s4 .lstArea .lst:hover .cont .wrt {font-weight: 600}
+#main .s4 .lstArea .lst01:hover .cont .tit {color: #F49169}
+#main .s4 .lstArea .lst01:hover .cont .wrt span {color: #F49169}
+#main .s4 .lstArea .lst02:hover .cont .tit {color: #8A584E}
+#main .s4 .lstArea .lst02:hover .cont .wrt span {color: #8A584E}
+#main .s4 .lstArea .lst03:hover .cont .tit {color: #006CA8}
+#main .s4 .lstArea .lst03:hover .cont .wrt span {color: #006CA8}
+#main .s4 .lstArea .lst04:hover .cont .tit {color: #4F9E60}
+#main .s4 .lstArea .lst04:hover .cont .wrt span {color: #4F9E60} */
+
+#main .s4 .lstArea .lst.act {box-shadow: none}
+#main .s4 .lstArea .lst.act .bgImg {transform: scale(1.1); margin-top: 0.8rem;}
+#main .s4 .lstArea .lst.act .cover .cvh {opacity: 1;}
+
+#main .s4 .lstArea .lst.act .cont .wrt {font-weight: 600}
+#main .s4 .lstArea .lst01.act .cont .tit {color: #F49169}
+#main .s4 .lstArea .lst01.act .cont .wrt span {color: #F49169}
+#main .s4 .lstArea .lst02.act .cont .tit {color: #8A584E}
+#main .s4 .lstArea .lst02.act .cont .wrt span {color: #8A584E}
+#main .s4 .lstArea .lst03.act .cont .tit {color: #006CA8}
+#main .s4 .lstArea .lst03.act .cont .wrt span {color: #006CA8}
+#main .s4 .lstArea .lst04.act .cont .tit {color: #4F9E60}
+#main .s4 .lstArea .lst04.act .cont .wrt span {color: #4F9E60}
+
+#main .s4 .hstSwiper {display: none;}
+
+@media all and (max-width: 880px){
+    #main .s4 {}
+    #main .s4 .inner {padding: 28rem 0 13rem;}
+    #main .s4 .titArea {text-align: center; margin-bottom: 4rem;}
+    #main .s4 .titArea .tit {font-size: 3.2rem;}
+    #main .s4 .titArea .wrt {font-size: 1.8rem;}
+    #main .s4 .lstArea {display: none;}
+    #main .s4 .hstSwiper {display: block; overflow: hidden; max-width: 95.73%; margin-left: auto; padding-bottom: 3rem;}
+    #main .s4 .hstSwiper .hstPg {bottom: 0; top: auto; background: #E0E0E0; height: 5px; max-width: 34.3rem; border-radius: 15px; overflow: hidden;}
+    #main .s4 .hstSwiper .hstPg .swiper-pagination-progressbar-fill {background: #333; border-radius: 15px; display: block;}
+}
+
+#main .s5 {}
+#main .s5 .inner {}
+#main .s5 .titArea {margin-bottom: 3.2rem;}
+#main .s5 .titArea .tit {padding-bottom: 0.8rem;}
+#main .s5 .titArea .tit span {color: #85674C;}
+#main .s5 .titArea .wrt {}
+#main .s5 .contArea {gap: 2.4rem;}
+#main .s5 .contArea .panel {overflow: hidden;}
+#main .s5 .contArea .panel .imgArea {height: 100%}
+#main .s5 .contArea .panel .imgArea .img {height: 100%;}
+#main .s5 .contArea .panel .imgArea .img img {height: 100%; object-fit: cover;}
+#main .s5 .contArea .panel .txtArea {padding: 3.2rem; bottom: 0; justify-content: space-between;}
+#main .s5 .contArea .panel .txtArea .txt {}
+#main .s5 .contArea .panel .txtArea .txt .cate {background: var(--fco); padding: 0.4rem 1.2rem; border-radius: 8rem;}
+#main .s5 .contArea .panel .txtArea .txt .tit {padding: 0.4rem 0;}
+#main .s5 .contArea .panel .txtArea .txt .wrt {}
+#main .s5 .contArea .panel .txtArea .more {display: inline-flex; align-items: center; gap: 0.4rem; color: #fff; border: 1px solid rgba(255,255,255,0.8); background: rgba(255,255,255,0.1); padding: 0.8rem 1.6rem; border-radius: 8rem;}
+#main .s5 .contArea .panel .txtArea .more:hover {background: #85674C; border: 1px solid #85674C; font-weight: bold;}
+#main .s5 .contArea .panel .txtArea .more:hover {}
+#main .s5 .contArea .panel01 {width: 100%; border-radius: 2rem 0.8rem 0.8rem 0.8rem;}
+#main .s5 .contArea .panel02 {width: 65.4rem; flex-shrink: 0; border-radius: 0.8rem 0.8rem 2rem 0.8rem;}
+
+@media all and (max-width: 880px){
+    #main .s5 {}
+    #main .s5 .inner {max-width: var(--innerMo);}
+    #main .s5 .titArea {margin-bottom: 4rem; text-align: center;}
+    #main .s5 .titArea .tit {font-size: 3.2rem;}
+    #main .s5 .titArea .tit span {}
+    #main .s5 .titArea .wrt {font-size: 1.8rem;}
+    #main .s5 .contArea {flex-direction: column; gap: 1.6rem;}
+    #main .s5 .contArea .panel {}
+    #main .s5 .contArea .panel .imgArea {}
+    #main .s5 .contArea .panel .txtArea {flex-direction: column; align-items: flex-start; gap: 1.6rem; padding: 2.4rem 1.6rem;}
+    #main .s5 .contArea .panel .txtArea .txt {}
+    #main .s5 .contArea .panel .txtArea .txt .cate {font-size: 1.3rem;}
+    #main .s5 .contArea .panel .txtArea .txt .tit {font-size: 2.4rem;}
+    #main .s5 .contArea .panel .txtArea .txt .wrt {font-size: 1.4rem;}
+    #main .s5 .contArea .panel .txtArea .more {font-size: 1.4rem; padding: 0.6rem 1.6rem;}
+    #main .s5 .contArea .panel .txtArea .more:hover {}
+    #main .s5 .contArea .panel .txtArea .playBtn {width: 3.6rem;}
+    #main .s5 .contArea .panel01 {}
+    #main .s5 .contArea .panel02 {width: 100%;}
+}
+
+#main .s6 {}
+#main .s6::before {content: ''; display: block; width: 135.4rem; height: 62rem; background: url('@/assets/img/main/s6_bg.png'); position: absolute; bottom: 0;}
+#main .s6 .inner {padding: 24.4rem 0 20.8rem;}
+#main .s6 .notsArea {max-width: 81.2rem;}
+#main .s6 .notsArea .notsTit {margin-bottom: 1.6rem;}
+#main .s6 .notsArea .notsTit .txt {}
+#main .s6 .notsArea .notsTit .more {width: 5.2rem; height: 5.2rem; border-radius: 50%; background: #fff; border: 1px solid #ccc; transition: 0.2s;}
+#main .s6 .notsArea .notsTit .more img {transition: 0.2s;}
+#main .s6 .notsArea .notsTit .more:hover {background: var(--fco); border: 1px solid var(--fco);}
+#main .s6 .notsArea .notsTit .more:hover img {transform: rotate(90deg); filter: brightness(100);}
+#main .s6 .notsArea .notsSwiper {}
+#main .s6 .notsArea .notsSwiper .lst {padding: 3.2rem 2.4rem; background: #fff; border: 1px solid #ccc; border-radius: 0.8rem;}
+#main .s6 .notsArea .notsSwiper .lst::before {content: ''; display: block; position: absolute; width: calc(100% - 2px); height: calc(100% - 2px); border: 2px solid var(--fco); left: 50%; top: 50%; transform: translate(-50%,-50%); border-radius: 0.8rem; opacity: 0; transition: 0.2s}
+#main .s6 .notsArea .notsSwiper .lst .cate {display: inline-block; border-radius: 8rem; padding: 0.35rem 0; transition: 0.2s;}
+#main .s6 .notsArea .notsSwiper .lst .tit {padding: 1rem 0;}
+#main .s6 .notsArea .notsSwiper .lst .con {overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+#main .s6 .notsArea .notsSwiper .lst .date {margin-top: 4.3rem;}
+#main .s6 .notsArea .notsSwiper .lst:hover {}
+#main .s6 .notsArea .notsSwiper .lst:hover::before {opacity: 1;}
+#main .s6 .notsArea .notsSwiper .lst:hover .cate {color: #fff; background: var(--fco); font-weight: bold; padding: 0.35rem 1.2rem;}
+#main .s6 .guideArea {background: #3B5F8F; background: linear-gradient(229deg,rgba(59, 95, 143, 1) 0%, rgba(44, 62, 80, 1) 100%); position: absolute; width: 81.2rem; padding: 6.6rem 12.4rem 5.8rem; border-radius: 2rem; right: 0; top: 48%;}
+#main .s6 .guideArea .ill {bottom: 66%; right: 4rem;}
+#main .s6 .guideArea .subt {}
+#main .s6 .guideArea .tit {margin-bottom: 4rem;}
+#main .s6 .guideArea .lst {gap: 1.2rem;}
+#main .s6 .guideArea .lst li {width: 100%;}
+#main .s6 .guideArea .lst li .lstIn {padding: 1.45rem 2.4rem; background: #FFF; background: linear-gradient(45deg,rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.1) 100%); border-radius: 0.8rem;}
+#main .s6 .guideArea .lst li .lstIn::before {content: ''; display: block; position: absolute; width: 100%; height: 100%; border-radius: 0.8rem; left: 50%; top: 50%; transform: translate(-50%, -50%); border: 1px solid #fff; transition: 0.2s; opacity: 0}
+#main .s6 .guideArea .lst li .lstIn .txt {}
+#main .s6 .guideArea .lst li .lstIn .ico {transition: 0.2s;}
+
+#main .s6 .guideArea .lst li .lstIn:hover::before {opacity: 1;}
+#main .s6 .guideArea .lst li .lstIn:hover .ico {transform: rotate(-45deg);}
+
+
+@media all and (max-width: 880px){
+    #main .s6 {}
+    #main .s6::before {content: ''; display: block; width: 36rem; height: 30rem; background: url('@/assets/img/main/s6_bg_mo.png'); position: absolute; bottom: 12%;}
+    #main .s6 .inner {padding: 12rem 0 10rem;}
+    #main .s6 .notsArea {}
+    #main .s6 .notsArea .notsTit {max-width: var(--innerMo); margin: 0 auto; margin-bottom: 2rem;}
+    #main .s6 .notsArea .notsTit .txt {}
+    #main .s6 .notsArea .notsTit .more {width: 4rem; height: 4rem;}
+    #main .s6 .notsArea .notsTit .more img {width: 2rem;}
+    #main .s6 .notsArea .notsSwiper {max-width: 95.73%; margin-left: auto; padding-bottom: 3rem;}
+    #main .s6 .notsArea .notsSwiper .lst {}
+    #main .s6 .notsArea .notsSwiper .notsPg {bottom: 0; top: auto; background: #E0E0E0; height: 5px; max-width: 34.3rem; border-radius: 15px; overflow: hidden;}
+    #main .s6 .notsArea .notsSwiper .notsPg .swiper-pagination-progressbar-fill {background: #333; border-radius: 15px; display: block;}
+    #main .s6 .guideArea {position: relative; width: 100%; max-width: var(--innerMo); margin: 0 auto; margin-top: 16rem; padding: 3.6rem 2.4rem;}
+    #main .s6 .guideArea .ill {width: 8rem; bottom: 83%;}
+    #main .s6 .guideArea .subt {font-size: 1.4rem;}
+    #main .s6 .guideArea .tit {font-size: 2.4rem; margin-bottom: 1.6rem;}
+    #main .s6 .guideArea .lst {flex-direction: column; gap: 0.8rem;}
+    #main .s6 .guideArea .lst li {}
+    #main .s6 .guideArea .lst li .lstIn {padding: 1.2rem 2.4rem;}
+    #main .s6 .guideArea .lst li .lstIn .txt {font-size: 1.6rem;}
+    #main .s6 .guideArea .lst li .lstIn .ico {width: 2rem;}
+}
+
 /** 서브 공통 **/
 #subTop {}
 #subTop .visual {padding: 19.6rem 0 15.6rem;}
