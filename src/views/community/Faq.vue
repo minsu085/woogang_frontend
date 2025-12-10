@@ -22,43 +22,42 @@
             
             <div id="boardTop" class="flex alc justy_btw">
                 <div class="count fs16 fc33">
-                    총 <b>{{ faqs.length }}</b>개의 게시물이 있습니다.
+                    총 <b>{{ filteredPosts.length }}</b>개의 게시물이 있습니다.
                 </div>
                 <div class="search">
                     <input
-                    type="text"
-                    placeholder="검색어를 입력하세요."
-                    class="ipt"
-                    v-model="keyword"
+                        type="text"
+                        placeholder="검색어를 입력하세요."
+                        class="ipt"
+                        v-model="applySearch"
                     >
-                    <button class="submitBtn" @click="onSearch"></button>
                 </div>
             </div>
             
             <ul class="lstArea fs18">
-                <li class="lst" v-for="item in faqs" :key="item.id" :class="{act: item.open}">
+                <li class="lst" v-for="item in paginatedData" :key="item.id" :class="{act: item.open}">
                     <div class="qArea flex alc" @click="toggle(item)">
                         <div class="qic fwtbold fcf g_center">Q</div>
                         <div class="subj">
-                            {{ item.q }}
+                            {{ item.question }}
                         </div>
                     </div>                
                     <transition @enter="onEnter" @leave="onLeave" >
                         <div class="aArea" v-show="item.open">
                             <div class="inn flex alc">
                                 <div class="aic fwtbold fcf g_center">A</div>
-                                <div class="ans" v-html="item.a"></div>
+                                <div class="ans" v-html="item.answer"></div>
                             </div>
                         </div>
                     </transition>
                 </li>
             </ul>            
             
-            <div id="paging" class="flex alc justy_cnt">
-                <a href="#" class="pg prev"></a>
-                <a href="#" class="pg current">1</a>
-                <a href="#" class="pg next"></a>
-            </div>
+            <Pagination 
+                :current-page="page" 
+                :total-pages="pageCount" 
+                @update:currentPage="(p) => page = p" 
+            />
             
         </div>
     </main>   
@@ -67,8 +66,10 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import Pagination from '@/components/pagination.vue';
+import { computed, ref, onMounted } from 'vue'
 import SubTop from '@/components/SubTop.vue'
+import { getBoard } from './FaqApi';
 
 // 메뉴 정보
 const navGroups = [
@@ -76,28 +77,62 @@ const navGroups = [
     title: '커뮤니티',
     activeKey: 'community',
     items: [
-    {key: 'about', label: '아카이빙 소개', to: '/vision'},
-    {key: 'village', label: '마을소개', to: '/maps01'},
-    {key: 'experience', label: '체험하기', to: '/sights'},
-    {key: 'community', label: '커뮤니티', to: '/notice'},
-    {key: 'copyright', label: '저작권 정책', to: '/copyright'},
+    {key: 'about', label: '아카이빙 소개', to: 'vision'},
+    {key: 'village', label: '마을소개', to: 'maps01'},
+    {key: 'experience', label: '체험하기', to: 'sights'},
+    {key: 'community', label: '커뮤니티', to: 'notice'},
+    {key: 'copyright', label: '저작권 정책', to: 'copyright'},
     ],
 },
 {
     title: 'FAQ',
     activeKey: 'faq',
     items: [
-    {key: 'notice', label: '공지사항', to: '/notice'},
-    {key: 'newsletter', label: '우강면 소식지', to: '/newsletter'},
-    {key: 'faq', label: 'FAQ', to: '/faq'},
+    {key: 'notice', label: '공지사항', to: 'notice'},
+    {key: 'newsletter', label: '우강면 소식지', to: 'newsletter'},
+    {key: 'faq', label: 'FAQ', to: 'faq'},
     ],
 },
 ]
 
 
 // 검색어
+const dataList = ref([])
+onMounted(async()=>{
+    await getBoard().then((res) => {
+        dataList.value = res.list
+    });
+})  
 const keyword = ref('')
-
+const paginatedData = computed(() => {
+  const start = (page.value - 1) * itemsPerPage
+  const end = start + itemsPerPage
+  return filteredPosts.value.slice(start, end)
+})
+const page = ref(1)
+const itemsPerPage = 10
+const pageCount = computed(() => {
+  if(Math.ceil(dataList.value.length / itemsPerPage)==0) return 1
+  return Math.ceil(dataList.value.length / itemsPerPage)
+})
+const applySearch = ref('');
+const searchType = ref('all')
+const filteredPosts = computed(() => {
+    let filtered = dataList.value;
+    // 검색 필터 적용
+    if (applySearch.value) {
+    filtered =  filtered.filter(
+        (item) =>{
+            if(searchType.value=='all'){
+                return item.question?.toLowerCase().includes(applySearch.value.toLowerCase()) || item.answer?.toLowerCase().includes(applySearch.value.toLowerCase())
+            }else{
+                return item[searchType.value]?.toLowerCase().includes(applySearch.value.toLowerCase())
+            }
+        } 
+    );
+    }
+    return filtered;
+});
 // FAQ 데이터
 const faqs = ref([
 {
@@ -120,9 +155,6 @@ const toggle = (item) => {
     item.open = !item.open
 }
 
-const onSearch = () => {
-    console.log('검색어:', keyword.value)
-}
 
 // enter 훅: 0 → 실제 높이
 const onEnter = (el) => {

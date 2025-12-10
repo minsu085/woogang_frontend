@@ -20,107 +20,42 @@
             </div>
             
             <ul class="tabArea flex justy_cnt fs18 lh150 fc33">
-                <li class="on">사람</li>
-                <li>자연</li>
-                <li>학교</li>
-                <li>신앙과 유산</li>
-                <li>삶의 리듬</li>
+                <li :class="{'on':currentTab==41}" @click="currentTab=41">사람</li>
+                <li :class="{'on':currentTab==42}" @click="currentTab=42">자연</li>
+                <li :class="{'on':currentTab==43}" @click="currentTab=43">학교</li>
+                <li :class="{'on':currentTab==44}" @click="currentTab=44">신앙과 유산</li>
+                <li :class="{'on':currentTab==45}" @click="currentTab=45">삶의 리듬</li>
             </ul>
             
             <div id="boardTop" class="flex alc justy_btw">
                 <div class="count fs16 fc33">
-                    총 <b>96</b>개의 게시물이 있습니다.
+                    총 <b>{{ filteredPosts.length }}</b>개의 게시물이 있습니다.
                 </div>
                 <div class="search">
-                    <input type="text" name="" value="" placeholder="검색어를 입력하세요." class="ipt">
+                    <input type="text" v-model="applySearch" placeholder="검색어를 입력하세요." class="ipt">
                     <button class="submitBtn"></button>
                 </div>
             </div>
             
             <ul id="gallery" class="flex fxwrap">
-                <li class="galLst">
-                    <a href="">
-                        <div class="subj">사람 주제의 이미지</div>
-                        <div class="date">2025.08.25</div>
-                        <div class="thumb img">
-                            <img src="@/assets/img/sub/gallery_thumb_1.jpg" alt="">
+                <li class="galLst" v-for="(item,index) in paginatedData" :key="index">
+                    <a @click="router.push(`archive-detail/${item.boardId}`)">
+                        <div class="subj">{{item.title}}</div>
+                        <div class="date">{{item.createdAt.substring(0,10)}}</div>
+                        <div class="thumb img" v-if="item.fileUrl">
+                            <img :src="item.fileUrl[0].path" alt="">
                         </div>
-                    </a>
-                </li>
-                <li class="galLst">
-                    <a href="">
-                        <div class="subj">사람 주제의 이미지</div>
-                        <div class="date">2025.08.25</div>
-                        <div class="thumb img">
-                            <img src="@/assets/img/sub/gallery_thumb_2.jpg" alt="">
-                        </div>
-                    </a>
-                </li>
-                <li class="galLst">
-                    <a href="">
-                        <div class="subj">사람 주제의 이미지</div>
-                        <div class="date">2025.08.25</div>
-                        <div class="thumb img">
-                            <img src="@/assets/img/sub/gallery_thumb_3.jpg" alt="">
-                        </div>
-                    </a>
-                </li>
-                <li class="galLst">
-                    <a href="">
-                        <div class="subj">사람 주제의 이미지</div>
-                        <div class="date">2025.08.25</div>
-                        <div class="thumb img">
-                            <img src="@/assets/img/sub/gallery_thumb_4.jpg" alt="">
-                        </div>
-                    </a>
-                </li>
-                <li class="galLst">
-                    <a href="">
-                        <div class="subj">사람 주제의 이미지</div>
-                        <div class="date">2025.08.25</div>
-                        <div class="thumb img">
-                            <img src="@/assets/img/sub/gallery_thumb_1.jpg" alt="">
-                        </div>
-                    </a>
-                </li>
-                <li class="galLst">
-                    <a href="">
-                        <div class="subj">사람 주제의 이미지</div>
-                        <div class="date">2025.08.25</div>
-                        <div class="thumb img">
-                            <img src="@/assets/img/sub/gallery_thumb_2.jpg" alt="">
-                        </div>
-                    </a>
-                </li>
-                <li class="galLst">
-                    <a href="">
-                        <div class="subj">사람 주제의 이미지</div>
-                        <div class="date">2025.08.25</div>
-                        <div class="thumb img">
-                            <img src="@/assets/img/sub/gallery_thumb_3.jpg" alt="">
-                        </div>
-                    </a>
-                </li>
-                <li class="galLst">
-                    <a href="">
-                        <div class="subj">사람 주제의 이미지</div>
-                        <div class="date">2025.08.25</div>
-                        <div class="thumb img">
-                            <img src="@/assets/img/sub/gallery_thumb_4.jpg" alt="">
+                        <div class="thumb img" v-else>
                         </div>
                     </a>
                 </li>
             </ul>
             
-            <div id="paging" class="flex alc justy_cnt">
-                <a href="#" class="pg prev"></a>
-                <a href="#" class="pg current">1</a>
-                <a href="#" class="pg">2</a>
-                <a href="#" class="pg">3</a>
-                <a href="#" class="pg">4</a>
-                <a href="#" class="pg">5</a>
-                <a href="#" class="pg next"></a>
-            </div>
+            <Pagination 
+                :current-page="page" 
+                :total-pages="pageCount" 
+                @update:currentPage="(p) => page = p" 
+            />
             
         </div>
     </main>
@@ -128,28 +63,75 @@
 </template>
 
 <script setup>
+import Pagination from '@/components/pagination.vue';
 import SubTop from '@/components/SubTop.vue'
+import { computed, onMounted, ref, watch } from 'vue';
+import { getBoard } from './ArchiveApi';
+import router from '@/router';
+import { useRoute } from 'vue-router';
+const route = useRoute()
+const dataList = ref([])
+onMounted(()=>{
+    if(route.params.id){
+        currentTab.value=route.params.id
+        router.push('/archive')
+    }
+    fetchDataList()
+})
+const currentTab=ref(41)
+const fetchDataList=async()=>{
+    getBoard({type:currentTab.value}).then((res)=>{
+        dataList.value = res.list
+    })
+}
+const applySearch = ref('');
+const paginatedData = computed(() => {
+  const start = (page.value - 1) * itemsPerPage
+  const end = start + itemsPerPage
+  return filteredPosts.value.slice(start, end)
+})
+const filteredPosts = computed(() => {
+    let filtered = dataList.value;
+      // 검색 필터 적용
+      if (applySearch.value) {
+        filtered = filtered.filter(
+          (item) => 
+          item.title?.toLowerCase().includes(applySearch.value.toLowerCase()) ||
+          item.aplcntNm?.toLowerCase().includes(applySearch.value.toLowerCase()));
+      }
+      return filtered;
+});
+const page = ref(1)
+const itemsPerPage = 12
+const pageCount = computed(() => {
+  if(Math.ceil(dataList.value.length / itemsPerPage)==0) return 1
+  return Math.ceil(dataList.value.length / itemsPerPage)
+})
+watch(currentTab,()=>{
+    fetchDataList()
+})
+
 
 const navGroups = [
     {
         title: '마을소개',
         activeKey: 'village',
         items: [
-            {key: 'about', label: '아카이빙 소개', to: '/vision'},
-            {key: 'village', label: '마을소개', to: '/maps01'},
-            {key: 'experience', label: '체험하기', to: '/sights'},
-            {key: 'community', label: '커뮤니티', to: '/notice'},
-            {key: 'copyright', label: '저작권 정책', to: '/copyright'},
+            {key: 'about', label: '아카이빙 소개', to: 'vision'},
+            {key: 'village', label: '마을소개', to: 'maps01'},
+            {key: 'experience', label: '체험하기', to: 'sights'},
+            {key: 'community', label: '커뮤니티', to: 'notice'},
+            {key: 'copyright', label: '저작권 정책', to: 'copyright'},
         ],
     },
     {
         title: '주민 아카이빙',
         activeKey: 'archive',
         items: [
-            {key: 'maps', label: '마을지도', to: '/maps01'},
-            {key: 'history', label: '우강면 역사', to: '/history'},
-            {key: 'archive', label: '주민 아카이빙', to: '/archive'},
-            {key: 'video', label: '영상자료', to: '/video'},
+            {key: 'maps', label: '마을지도', to: 'maps01'},
+            {key: 'history', label: '우강면 역사', to: 'history'},
+            {key: 'archive', label: '주민 아카이빙', to: 'archive'},
+            {key: 'video', label: '영상자료', to: 'video'},
         ],
     },
 ]

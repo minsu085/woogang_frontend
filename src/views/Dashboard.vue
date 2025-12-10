@@ -1,4 +1,20 @@
 <template>
+    <div id="pop">
+        <div class="popBox" 
+            style="border:solid 2px #444444;" 
+            v-for="(item,index) in visiblePopups" 
+            :key="index" 
+            :style="`left:${item.left}px;top:${item.top}px`" 
+            v-show="!item?.close">
+            <a :href="item.link" class="imgArea" >
+                <img :src="item.fileUrl[0]?.path" alt="">
+            </a>
+            <div class="txtArea">
+                <button class="popBtn endBtn" style="background-color: #444444;" @click="closeForToday(item)">하루동안 보지 않기</button>
+                <button class="popBtn closeBtn" style="background-color: #444444;" @click="closePopup(item)">닫기</button>
+            </div>
+        </div>
+    </div>
     <div id="main">
         
         <div class="s1">
@@ -353,7 +369,7 @@
                 </div>
                 <div class="lstBox flex">
                     <ul class="lstArea flex column">
-                        <li class="lst">
+                        <li class="lst" >
                             <div class="img">
                                 <img src="@/assets/img/main/s3_img_1.jpg" alt="">
                             </div>
@@ -365,7 +381,7 @@
                                     우강의 시간은 곧<br class="mo_view"> 사람들의 이야기.
                                 </div>
                                 <div class="more">
-                                    <a href="#" class="moreIn">
+                                    <a @click="router.push('archive/41')" class="moreIn">
                                         자세히보기 <img src="@/assets/img/main/s3_arr.svg" alt="">
                                     </a>
                                 </div>
@@ -386,7 +402,7 @@
                                     우강의 미래를 길러낸<br class="mo_view"> 배움의 터전
                                 </div>
                                 <div class="more">
-                                    <a href="#" class="moreIn">
+                                    <a  @click="router.push('archive/43')" class="moreIn">
                                         자세히보기 <img src="@/assets/img/main/s3_arr.svg" alt="">
                                     </a>
                                 </div>
@@ -407,7 +423,7 @@
                                     일상에 스며든<br class="mo_view"> 우강의 숨결
                                 </div>
                                 <div class="more">
-                                    <a href="#" class="moreIn">
+                                    <a  @click="router.push('archive/45')" class="moreIn">
                                         자세히보기 <img src="@/assets/img/main/s3_arr.svg" alt="">
                                     </a>
                                 </div>
@@ -430,7 +446,7 @@
                                     우강의 삶을 지켜온<br class="mo_view"> 조용한 주인공.
                                 </div>
                                 <div class="more">
-                                    <a href="#" class="moreIn">
+                                    <a  @click="router.push('archive/42')" class="moreIn">
                                         자세히보기 <img src="@/assets/img/main/s3_arr.svg" alt="">
                                     </a>
                                 </div>
@@ -451,7 +467,7 @@
                                     세대를 잇는<br class="mo_view"> 믿음의 뿌리
                                 </div>
                                 <div class="more">
-                                    <a href="#" class="moreIn">
+                                    <a  @click="router.push('archive/44')" class="moreIn">
                                         자세히보기 <img src="@/assets/img/main/s3_arr.svg" alt="">
                                     </a>
                                 </div>
@@ -726,13 +742,62 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+const popupList = ref([])
+
+
+const isTodaySame = (dateStr) => {
+  const today = new Date();
+  const saved = new Date(dateStr);
+
+  return (
+    today.getFullYear() === saved.getFullYear() &&
+    today.getMonth() === saved.getMonth() &&
+    today.getDate() === saved.getDate()
+  );
+};
+
+const closePopup=(item)=>{
+    item.close=true
+}
+
+// "오늘 하루 보지 않기" 클릭 시
+const closeForToday = (item) => {
+  const now = new Date().toISOString();
+  localStorage.setItem(`hidePopupUntil_${item.boardId}`, now);
+  closePopup(item)
+};
+
+// 현재 표시할 팝업들
+const visiblePopups = computed(() => {
+  return popupList.value.filter((popup) => {
+    const saved = localStorage.getItem(`hidePopupUntil_${popup.boardId}`);
+    const isHiddenToday = saved && isTodaySame(saved);
+
+    // 시작-종료 날짜 체크
+    const today = new Date();
+    const start = new Date(popup.startDt);
+    const end = new Date(popup.endDt);
+    end.setHours(23, 59, 59, 999);
+
+    const isInRange = today >= start && today <= end;
+
+    return !isHiddenToday && isInRange;
+  });
+});
+onMounted(()=>{
+    getPopup().then((res)=>{
+        popupList.value = res.list
+    })
+})
+import {getPopup} from "./DashboardApi";
+
+import { ref, onMounted, onBeforeUnmount, computed } from 'vue'
 import Swiper from 'swiper'
 import { Autoplay, Pagination, Navigation } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
-
+import router from '@/router'
 /* ===========================
    S1 : 메인 비주얼 배너
    =========================== */
@@ -1039,4 +1104,21 @@ onBeforeUnmount(() => {
 
 
 <style scoped>
+</style>
+<style>
+        #pop .popBg {height: 100%; background: rgba(0,0,0,0.5);}
+        #pop .popBox {position: fixed; z-index: 99999; max-width: 50rem; border-radius: 1rem; overflow: hidden;}
+        #pop .popBox .imgArea {}
+        .popBox{
+            min-width: 400px;
+            min-height: 100px;
+        }
+        #pop .popBox .imgArea img {width: 100%; display: block;}
+        #pop .popBox .txtArea {background: var(--pcr); display: flex;}
+        #pop .popBox .txtArea .popBtn {color: #fff; flex: 1; padding: 0.6rem 0; font-size: 1.4rem;height:48px}
+        #pop .popBox .txtArea .popBtn + .popBtn::before {content: ''; display: block; position: absolute; width: 1px; height: 60%; background: #fff; left: 0; top: 50%; transform: translateY(-50%);}
+        @media all and (max-width: 740px){
+            #pop .popBox {top: 50% !important; left: 50% !important; transform: translate(-50%,-50%); max-width: 90%; width: 90%;}
+            #pop .popBox .txtArea .popBtn {font-size: 2.4rem; padding: 2rem 0;}
+        }
 </style>

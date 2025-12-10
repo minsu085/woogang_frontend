@@ -95,20 +95,20 @@ const navGroups = [
         title: '아카이빙 소개',
         activeKey: 'about',
         items: [
-            {key: 'about', label: '아카이빙 소개', to: '/vision'},
-            {key: 'village', label: '마을소개', to: '/maps01'},
-            {key: 'experience', label: '체험하기', to: '/sights'},
-            {key: 'community', label: '커뮤니티', to: '/notice'},
-            {key: 'copyright', label: '저작권 정책', to: '/copyright'},
+            {key: 'about', label: '아카이빙 소개', to: 'vision'},
+            {key: 'village', label: '마을소개', to: 'maps01'},
+            {key: 'experience', label: '체험하기', to: 'sights'},
+            {key: 'community', label: '커뮤니티', to: 'notice'},
+            {key: 'copyright', label: '저작권 정책', to: 'copyright'},
         ],
     },
     {
         title: '비전 및 목표',
         activeKey: 'people',
         items: [
-            {key: 'vision', label: '비전 및 목표', to: '/vision'},
-            {key: 'people', label: '함께하는 사람들', to: '/people'},
-            {key: 'direction', label: '오시는 길', to: '/direction'},
+            {key: 'vision', label: '비전 및 목표', to: 'vision'},
+            {key: 'people', label: '함께하는 사람들', to: 'people'},
+            {key: 'direction', label: '오시는 길', to: 'direction'},
         ],
     },
 ]

@@ -13,17 +13,16 @@
             
             <div class="contArea inn1058 m_center">
                 <div class="tit hc fs36 fwtbold t_center">
-                    사람 주제의 이미지
+                    {{data.title}}
                 </div>
                 <div class="date fs18 lh150 fc88 t_center">
-                    2025.08.25
+                    {{ data.createdAt?.substring(0,10) }}
                 </div>
-                <div class="thumb img">
-                    <img src="@/assets/img/sub/arch_thumb.jpg" alt="">
+                <div class="thumb img" v-if="data.fileUrl">
+                    <img :src="data.fileUrl[0].path" alt="">
                 </div>
                 <div class="wrt fs18 lh150">
-                    사람 주제의 아카이빙 이미지가 노출되고, 아래 이미지와 관련된 짧은 설명글이 들어갈 예정입니다.<br>
-                    사람 주제의 아카이빙 이미지가 노출되고, 아래 이미지와 관련된 짧은 설명글이 들어갈 예정입니다.
+                    {{ data.cn }}
                 </div>
                 <div class="copy flex alc">
                     <img src="@/assets/img/sub/arch_con_img.png" alt="공공누리 이미지" class="copyImg">
@@ -40,63 +39,30 @@
             
             <div class="slideArea">
                 <Swiper
-                class="archViewSlide"
-                :modules="modules"
-                :loop="true"
-                :autoplay="{ delay: 4000, disableOnInteraction: false }"
-                :slides-per-view="5"
-                :space-between="16"
-                :centered-slides="true"
-                :breakpoints="{
-                    0: {
-                        slidesPerView: 2.8,
-                        spaceBetween: 6,
-                    },
-                    880: {
-                        slidesPerView: 4.8,
-                        spaceBetween: 16,
-                    },
-                }"
-                :navigation="{
-                    nextEl: '.archViewNext',
-                    prevEl: '.archViewPrev',
-                }"
+                    class="archViewSlide"
+                    :modules="modules"
+                    :loop="true"
+                    :autoplay="{ delay: 4000, disableOnInteraction: false }"
+                    :slides-per-view="5"
+                    :space-between="16"
+                    :centered-slides="true"
+                    :breakpoints="{
+                        0: {
+                            slidesPerView: 2.8,
+                            spaceBetween: 6,
+                        },
+                        880: {
+                            slidesPerView: 4.8,
+                            spaceBetween: 16,
+                        },
+                    }"
+                    :navigation="{
+                        nextEl: '.archViewNext',
+                        prevEl: '.archViewPrev',
+                    }"
                 >
-                    <SwiperSlide class="slide img">
-                        <img src="@/assets/img/sub/arch_slide_1.jpg" alt="" />
-                    </SwiperSlide>
-                    <SwiperSlide class="slide img">
-                        <img src="@/assets/img/sub/arch_slide_2.jpg" alt="" />
-                    </SwiperSlide>
-                    <SwiperSlide class="slide img">
-                        <img src="@/assets/img/sub/arch_slide_3.jpg" alt="" />
-                    </SwiperSlide>
-                    <SwiperSlide class="slide img">
-                        <img src="@/assets/img/sub/arch_slide_4.jpg" alt="" />
-                    </SwiperSlide>
-                    <SwiperSlide class="slide img">
-                        <img src="@/assets/img/sub/arch_slide_5.jpg" alt="" />
-                    </SwiperSlide>
-                    <SwiperSlide class="slide img">
-                        <img src="@/assets/img/sub/arch_slide_6.jpg" alt="" />
-                    </SwiperSlide>
-                    <SwiperSlide class="slide img">
-                        <img src="@/assets/img/sub/arch_slide_1.jpg" alt="" />
-                    </SwiperSlide>
-                    <SwiperSlide class="slide img">
-                        <img src="@/assets/img/sub/arch_slide_2.jpg" alt="" />
-                    </SwiperSlide>
-                    <SwiperSlide class="slide img">
-                        <img src="@/assets/img/sub/arch_slide_3.jpg" alt="" />
-                    </SwiperSlide>
-                    <SwiperSlide class="slide img">
-                        <img src="@/assets/img/sub/arch_slide_4.jpg" alt="" />
-                    </SwiperSlide>
-                    <SwiperSlide class="slide img">
-                        <img src="@/assets/img/sub/arch_slide_5.jpg" alt="" />
-                    </SwiperSlide>
-                    <SwiperSlide class="slide img">
-                        <img src="@/assets/img/sub/arch_slide_6.jpg" alt="" />
+                    <SwiperSlide class="slide img" v-for="(item,index) in dataList">
+                        <img :src="item.fileUrl[0].path" alt="" />
                     </SwiperSlide>
                 </Swiper>
                 
@@ -105,7 +71,7 @@
             </div>
         
             <div class="linkBtn fs18 fwtbold lh150 t_center">
-                <a href="#" class="btn">목록으로</a>
+                <a @click="router.push('/woogang-archive/archive')" class="btn">목록으로</a>
             </div>
             
         </div>
@@ -122,21 +88,21 @@ const navGroups = [
         title: '마을소개',
         activeKey: 'village',
         items: [
-            {key: 'about', label: '아카이빙 소개', to: '/vision'},
-            {key: 'village', label: '마을소개', to: '/maps01'},
-            {key: 'experience', label: '체험하기', to: '/sights'},
-            {key: 'community', label: '커뮤니티', to: '/notice'},
-            {key: 'copyright', label: '저작권 정책', to: '/copyright'},
+            {key: 'about', label: '아카이빙 소개', to: 'vision'},
+            {key: 'village', label: '마을소개', to: 'maps01'},
+            {key: 'experience', label: '체험하기', to: 'sights'},
+            {key: 'community', label: '커뮤니티', to: 'notice'},
+            {key: 'copyright', label: '저작권 정책', to: 'copyright'},
         ],
     },
     {
         title: '주민 아카이빙',
         activeKey: 'archive',
         items: [
-            {key: 'maps', label: '마을지도', to: '/maps01'},
-            {key: 'history', label: '우강면 역사', to: '/history'},
-            {key: 'archive', label: '주민 아카이빙', to: '/archive'},
-            {key: 'video', label: '영상자료', to: '/video'},
+            {key: 'maps', label: '마을지도', to: 'maps01'},
+            {key: 'history', label: '우강면 역사', to: 'history'},
+            {key: 'archive', label: '주민 아카이빙', to: 'archive'},
+            {key: 'video', label: '영상자료', to: 'video'},
         ],
     },
 ]
@@ -147,8 +113,28 @@ import { Navigation, Autoplay } from 'swiper/modules'
 // Swiper CSS
 import 'swiper/css'
 import 'swiper/css/navigation'
+import { onMounted, ref } from 'vue'
+import { boardDetail, getBoard } from './ArchiveApi'
+import { useRoute } from 'vue-router'
+import router from '@/router'
 
 // 사용할 모듈 목록
 const modules = [Navigation, Autoplay]
+const route = useRoute()
+const data =ref({})
+const dataList = ref([])
+onMounted(()=>{
+    boardDetail(route.params.id).then((res)=>{
+        if(res.success && res.list.length){
+            data.value=res.list[0]
+            fetch(`/cms/user/log-visit?path=${encodeURIComponent(router.currentRoute.value.fullPath)}&title=주민 아카이빙 - ${data.value.title}&detail=true`);
+            getBoard({type:data.value.upBoardId}).then((res2)=>{
+                dataList.value = res2.list.filter((el)=>{
+                    return el.fileUrl && el.fileUrl.length
+                })
+            })
+        }
+    })
+})
 
 </script>

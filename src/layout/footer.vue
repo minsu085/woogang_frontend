@@ -8,11 +8,11 @@
             <ul class="ftinfo flex fs16 lh150 fce7">
                 <li>
                     <span class="fcaa fwt600">주소</span>
-                    [31754] 충청남도 당진시 우강면 솔뫼로 51
+                    {{siteInfo.address}}
                 </li>
                 <li>
                     <span class="fcaa fwt600">대표전화</span>
-                    우강면 행정복지센터 041-360-8451
+                    우강면 행정복지센터 {{siteInfo.phone}}
                 </li>
             </ul>
             <ul class="ftbot flex fs14 fcaa lh150">
@@ -20,7 +20,7 @@
                     COPYRIGHTⓒ2025UGANG-MYEON. ALL RIGHTS RESERVED
                 </li>
                 <li>
-                    <a href="">저작권 정책</a>
+                    <a @click="router.push('copyright')">저작권 정책</a>
                 </li>
             </ul>
         </div>
@@ -28,7 +28,18 @@
 </template>
 
 <script setup>
-
+import router from '@/router';
+import { onMounted, ref } from 'vue';
+import { getSiteApi } from './footerApi';
+const siteInfo = ref({})
+onMounted(()=>{
+    getSiteApi().then((res)=>{
+        if(res.list.length){
+            siteInfo.value=res.list[0]
+            document.title = `${res.list[0].name}`;
+        }
+    })
+})
 </script>
 
 <style scoped>

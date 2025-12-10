@@ -4,7 +4,7 @@
         <div class="pcHeader pc_view">
             <div class="inner inn1600 m_center flex alc justy_btw">
                 <h1 class="logo">
-                    <router-link to="/">
+                    <router-link to="dashboard">
                         <img src="@/assets/img/logo.svg" alt="우강면 아카이빙 로고" />
                     </router-link>
                 </h1>
