@@ -42,8 +42,20 @@
                 <SwiperSlide class="slide img">
                     <img src="@/assets/img/sub/maps_slide_1_3.jpg" alt="슬라이드3" />
                 </SwiperSlide>
+                
+                <SwiperSlide class="slide img">
+                    <img src="@/assets/img/sub/maps_slide_1_4.jpg" alt="슬라이드4" />
+                </SwiperSlide>
 
                 <SwiperSlide class="slide img">
+                    <img src="@/assets/img/sub/maps_slide_1_5.jpg" alt="슬라이드5" />
+                </SwiperSlide>
+
+                <SwiperSlide class="slide img">
+                    <img src="@/assets/img/sub/maps_slide_1_6.jpg" alt="슬라이드6" />
+                </SwiperSlide>
+
+                 <SwiperSlide class="slide img">
                     <img src="@/assets/img/sub/maps_slide_1_1.jpg" alt="슬라이드1" />
                 </SwiperSlide>
 
@@ -53,6 +65,18 @@
 
                 <SwiperSlide class="slide img">
                     <img src="@/assets/img/sub/maps_slide_1_3.jpg" alt="슬라이드3" />
+                </SwiperSlide>
+                
+                <SwiperSlide class="slide img">
+                    <img src="@/assets/img/sub/maps_slide_1_4.jpg" alt="슬라이드4" />
+                </SwiperSlide>
+
+                <SwiperSlide class="slide img">
+                    <img src="@/assets/img/sub/maps_slide_1_5.jpg" alt="슬라이드5" />
+                </SwiperSlide>
+
+                <SwiperSlide class="slide img">
+                    <img src="@/assets/img/sub/maps_slide_1_6.jpg" alt="슬라이드6" />
                 </SwiperSlide>
             </Swiper>
 

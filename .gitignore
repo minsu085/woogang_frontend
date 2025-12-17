@@ -21,3 +21,9 @@ pnpm-debug.log*
 *.njsproj
 *.sln
 *.sw?
+
+# video files (do not upload to github)
+*.mp4
+*.mov
+*.webm
+*.mkv

@@ -88,35 +88,35 @@
                                 <div class="swiper-wrapper">
                                     <div class="swiper-slide slide slide_1_1">
                                         <div class="vlgImg img">
-                                            <img src="@/assets/img/main/s2_box_img_1.jpg" alt="">
+                                            <img src="@/assets/img/main/s2_box_img_1_1.jpg" alt="">
                                         </div>
                                         <div class="vlgTit fs24 fwtbold hc">
                                             송산리
                                         </div>
                                         <div class="vlgWrt fs18 fc66 lh150">
-                                            350년 전 공씨가 갯뚝을 막아 개척한 전통 농업 마을로, 집들이 모여 있는 괴촌 구조가 특징인 곳입니다.
+                                           당산 신앙과 전쟁의 아픈 기억이 공존하며, 추모와 농업의 역사를 함께 간직한 전통 마을입니다.
                                         </div>
                                     </div>
                                     <div class="swiper-slide slide slide_1_2">
                                         <div class="vlgImg img">
-                                            <img src="@/assets/img/main/s2_box_img_1.jpg" alt="">
+                                            <img src="@/assets/img/main/s2_box_img_1_2.jpg" alt="">
                                         </div>
                                         <div class="vlgTit fs24 fwtbold hc">
                                             원치리
                                         </div>
                                         <div class="vlgWrt fs18 fc66 lh150">
-                                            350년 전 공씨가 갯뚝을 막아 개척한 전통 농업 마을로, 집들이 모여 있는 괴촌 구조가 특징인 곳입니다.
+                                            전통 고갯길과 문화재가 남아 있으며, 피난과 정착의 역사가 깃든 역사문화 가치 높은 마을입니다.
                                         </div>
                                     </div>
                                     <div class="swiper-slide slide slide_1_3">
                                         <div class="vlgImg img">
-                                            <img src="@/assets/img/main/s2_box_img_1.jpg" alt="">
+                                            <img src="@/assets/img/main/s2_box_img_1_3.jpg" alt="">
                                         </div>
                                         <div class="vlgTit fs24 fwtbold hc">
                                             신촌리
                                         </div>
                                         <div class="vlgWrt fs18 fc66 lh150">
-                                            350년 전 공씨가 갯뚝을 막아 개척한 전통 농업 마을로, 집들이 모여 있는 괴촌 구조가 특징인 곳입니다.
+                                            이주와 개척으로 형성되어 현대 농가와 전통 농업이 공존하는 평야의 신흥 농촌 마을입니다.
                                         </div>
                                     </div>
                                 </div>
@@ -131,7 +131,7 @@
                                 <div class="swiper-wrapper">
                                     <div class="swiper-slide slide slide_2_1">
                                         <div class="vlgImg img">
-                                            <img src="@/assets/img/main/s2_box_img_1.jpg" alt="">
+                                            <img src="@/assets/img/main/s2_box_img_2_1.jpg" alt="">
                                         </div>
                                         <div class="vlgTit fs24 fwtbold hc">
                                             공포리
@@ -142,57 +142,57 @@
                                     </div>
                                     <div class="swiper-slide slide slide_2_2">
                                         <div class="vlgImg img">
-                                            <img src="@/assets/img/main/s2_box_img_1.jpg" alt="">
+                                            <img src="@/assets/img/main/s2_box_img_2_2.jpg" alt="">
                                         </div>
                                         <div class="vlgTit fs24 fwtbold hc">
                                             소반리
                                         </div>
                                         <div class="vlgWrt fs18 fc66 lh150">
-                                            350년 전 공씨가 갯뚝을 막아 개척한 전통 농업 마을로, 집들이 모여 있는 괴촌 구조가 특징인 곳입니다.
+                                            작은 분지에 자리해 벼농사와 사찰 신앙이 어우러진 공동체 중심의 전통 농촌 마을입니다.
                                         </div>
                                     </div>
                                     <div class="swiper-slide slide slide_2_3">
                                         <div class="vlgImg img">
-                                            <img src="@/assets/img/main/s2_box_img_1.jpg" alt="">
+                                            <img src="@/assets/img/main/s2_box_img_2_3.jpg" alt="">
                                         </div>
                                         <div class="vlgTit fs24 fwtbold hc">
                                             성원리
                                         </div>
                                         <div class="vlgWrt fs18 fc66 lh150">
-                                            350년 전 공씨가 갯뚝을 막아 개척한 전통 농업 마을로, 집들이 모여 있는 괴촌 구조가 특징인 곳입니다.
+                                            소들강문 평야의 중심에서 높은 농업 생산성을 유지해 온 대표적인 곡창 농업 마을입니다.
                                         </div>
                                     </div>
                                     <div class="swiper-slide slide slide_2_4">
                                         <div class="vlgImg img">
-                                            <img src="@/assets/img/main/s2_box_img_1.jpg" alt="">
+                                            <img src="@/assets/img/main/s2_box_img_2_4.jpg" alt="">
                                         </div>
                                         <div class="vlgTit fs24 fwtbold hc">
                                             세류리
                                         </div>
                                         <div class="vlgWrt fs18 fc66 lh150">
-                                            350년 전 공씨가 갯뚝을 막아 개척한 전통 농업 마을로, 집들이 모여 있는 괴촌 구조가 특징인 곳입니다.
+                                            가는 물길을 따라 벼농사와 과수농업이 함께 발달한 자연과 농업이 어우러진 마을입니다.
                                         </div>
                                     </div>
                                     <div class="swiper-slide slide slide_2_5">
                                         <div class="vlgImg img">
-                                            <img src="@/assets/img/main/s2_box_img_1.jpg" alt="">
+                                            <img src="@/assets/img/main/s2_box_img_2_5.jpg" alt="">
                                         </div>
                                         <div class="vlgTit fs24 fwtbold hc">
                                             창리
                                         </div>
                                         <div class="vlgWrt fs18 fc66 lh150">
-                                            350년 전 공씨가 갯뚝을 막아 개척한 전통 농업 마을로, 집들이 모여 있는 괴촌 구조가 특징인 곳입니다.
+                                            곡식 저장과 나눔의 전통을 간직하며 평야 농업을 기반으로 성장한 역사 깊은 곡창 마을입니다.
                                         </div>
                                     </div>
                                     <div class="swiper-slide slide slide_2_6">
                                         <div class="vlgImg img">
-                                            <img src="@/assets/img/main/s2_box_img_1.jpg" alt="">
+                                            <img src="@/assets/img/main/s2_box_img_2_6.jpg" alt="">
                                         </div>
                                         <div class="vlgTit fs24 fwtbold hc">
                                             내경리
                                         </div>
                                         <div class="vlgWrt fs18 fc66 lh150">
-                                            350년 전 공씨가 갯뚝을 막아 개척한 전통 농업 마을로, 집들이 모여 있는 괴촌 구조가 특징인 곳입니다.
+                                            삽교호와 인접한 평야에서 농업과 여가가 함께 어우러지는 전원형 농촌 마을입니다.
                                         </div>
                                     </div>
                                 </div>
@@ -207,35 +207,35 @@
                                 <div class="swiper-wrapper">
                                     <div class="swiper-slide slide slide_3_1">
                                         <div class="vlgImg img">
-                                            <img src="@/assets/img/main/s2_box_img_1.jpg" alt="">
+                                            <img src="@/assets/img/main/s2_box_img_3_1.jpg" alt="">
                                         </div>
                                         <div class="vlgTit fs24 fwtbold hc">
                                             강문리
                                         </div>
                                         <div class="vlgWrt fs18 fc66 lh150">
-                                            350년 전 공씨가 갯뚝을 막아 개척한 전통 농업 마을로, 집들이 모여 있는 괴촌 구조가 특징인 곳입니다.
+                                            삽교천 수운의 요지였던 포구의 기억을 간직한 농업 중심의 역사적 마을입니다.
                                         </div>
                                     </div>
                                     <div class="swiper-slide slide slide_3_2">
                                         <div class="vlgImg img">
-                                            <img src="@/assets/img/main/s2_box_img_1.jpg" alt="">
+                                            <img src="@/assets/img/main/s2_box_img_3_2.jpg" alt="">
                                         </div>
                                         <div class="vlgTit fs24 fwtbold hc">
                                             대포리
                                         </div>
                                         <div class="vlgWrt fs18 fc66 lh150">
-                                            350년 전 공씨가 갯뚝을 막아 개척한 전통 농업 마을로, 집들이 모여 있는 괴촌 구조가 특징인 곳입니다.
+                                            한때 큰 포구로 번성했던 수운 중심지의 흔적이 지명에 남은 농업 마을입니다.
                                         </div>
                                     </div>
                                     <div class="swiper-slide slide slide_3_3">
                                         <div class="vlgImg img">
-                                            <img src="@/assets/img/main/s2_box_img_1.jpg" alt="">
+                                            <img src="@/assets/img/main/s2_box_img_3_3.jpg" alt="">
                                         </div>
                                         <div class="vlgTit fs24 fwtbold hc">
                                             부장리
                                         </div>
                                         <div class="vlgWrt fs18 fc66 lh150">
-                                            350년 전 공씨가 갯뚝을 막아 개척한 전통 농업 마을로, 집들이 모여 있는 괴촌 구조가 특징인 곳입니다.
+                                            비옥한 평야와 물길을 바탕으로 공동체 활동이 이어져 온 전통 농업 중심 마을입니다.
                                         </div>
                                     </div>
                                 </div>
@@ -1106,19 +1106,17 @@ onBeforeUnmount(() => {
 <style scoped>
 </style>
 <style>
-        #pop .popBg {height: 100%; background: rgba(0,0,0,0.5);}
-        #pop .popBox {position: fixed; z-index: 99999; max-width: 50rem; border-radius: 1rem; overflow: hidden;}
-        #pop .popBox .imgArea {}
-        .popBox{
-            min-width: 400px;
-            min-height: 100px;
-        }
-        #pop .popBox .imgArea img {width: 100%; display: block;}
-        #pop .popBox .txtArea {background: var(--pcr); display: flex;}
-        #pop .popBox .txtArea .popBtn {color: #fff; flex: 1; padding: 0.6rem 0; font-size: 1.4rem;height:48px}
-        #pop .popBox .txtArea .popBtn + .popBtn::before {content: ''; display: block; position: absolute; width: 1px; height: 60%; background: #fff; left: 0; top: 50%; transform: translateY(-50%);}
-        @media all and (max-width: 740px){
-            #pop .popBox {top: 50% !important; left: 50% !important; transform: translate(-50%,-50%); max-width: 90%; width: 90%;}
-            #pop .popBox .txtArea .popBtn {font-size: 2.4rem; padding: 2rem 0;}
-        }
+    #pop .popBg {height: 100%; background: rgba(0,0,0,0.5);}
+    #pop .popBox {position: fixed; z-index: 99999; max-width: 50rem; border-radius: 1rem; overflow: hidden;}
+    #pop .popBox {min-width: 400px; min-height: 100px;}
+    #pop .popBox .imgArea {}
+    #pop .popBox .imgArea img {width: 100%; display: block;}
+    #pop .popBox .txtArea {background: var(--pcr); display: flex;}
+    #pop .popBox .txtArea .popBtn {color: #fff; flex: 1; padding: 0.6rem 0; font-size: 1.4rem;height:48px}
+    #pop .popBox .txtArea .popBtn + .popBtn::before {content: ''; display: block; position: absolute; width: 1px; height: 60%; background: #fff; left: 0; top: 50%; transform: translateY(-50%);}
+    
+    @media all and (max-width: 740px){
+        #pop .popBox {top: 50% !important; left: 50% !important; transform: translate(-50%,-50%); max-width: 90%; width: 90%;}
+        #pop .popBox .txtArea .popBtn {font-size: 2.4rem; padding: 2rem 0;}
+    }
 </style>
